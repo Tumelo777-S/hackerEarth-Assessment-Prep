@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: assess-prep-dashboard
+    runtime: static
+    buildCommand: cp hacker-earth-assessment-prep.html index.html
+    staticPublishPath: .

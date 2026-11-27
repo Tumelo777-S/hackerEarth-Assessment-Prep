@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Assessment prep · tonight at 22:00</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-raised: #243247;
+      --line: #334155;
+      --text: #f1f5f9;
+      --muted: #a7b4c6;
+      --faint: #718198;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, .12);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, .12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, .12);
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(56, 189, 248, .08), transparent 34rem),
+        radial-gradient(ellipse at 90% 5%, rgba(16, 185, 129, .07), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 38px 0 64px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--sky); font-size: .75rem; font-weight: 750;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 30px; align-items: end; margin-bottom: 26px; }
+    h1 { margin: 12px 0 10px; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.055em; line-height: 1.08; }
+    .subtitle { max-width: 620px; margin: 0; color: var(--muted); font-size: 1rem; }
+    .countdown {
+      padding: 20px 22px; background: linear-gradient(145deg, rgba(30, 41, 59, .98), rgba(30, 41, 59, .72));
+      border: 1px solid rgba(148, 163, 184, .17); border-radius: var(--radius);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .18);
+    }
+    .countdown-label { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .timer { display: flex; align-items: baseline; gap: 5px; margin: 7px 0 12px; font-variant-numeric: tabular-nums; }
+    .timer strong { font-size: clamp(1.7rem, 3.5vw, 2.35rem); letter-spacing: -.05em; }
+    .timer span { color: var(--faint); font-size: .83rem; margin-right: 5px; }
+    .phase { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; color: #a7f3d0; background: var(--emerald-soft); border-radius: 999px; font-size: .76rem; font-weight: 700; }
+    .phase-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+
+    .progress-card { padding: 17px 20px; margin-bottom: 32px; border: 1px solid rgba(148, 163, 184, .15); border-radius: 15px; background: rgba(30, 41, 59, .72); }
+    .progress-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 11px; }
+    .progress-label { font-size: .88rem; font-weight: 700; }
+    .progress-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .track { height: 8px; overflow: hidden; background: #0b1220; border-radius: 99px; }
+    .track-fill { width: 0; height: 100%; background: linear-gradient(90deg, var(--emerald), #34d399); border-radius: inherit; transition: width .35s ease; }
+    .progress-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; color: var(--faint); font-size: .74rem; }
+    .reset-button { padding: 0; border: 0; background: none; color: var(--sky); cursor: pointer; font-size: inherit; }
+    .reset-button:hover { color: #bae6fd; }
+
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 0 0 15px; }
+    .section-heading h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
+    .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: .86rem; }
+    .local-time { color: var(--faint); font-size: .78rem; white-space: nowrap; }
+    .timeline { position: relative; display: grid; gap: 14px; }
+    .timeline::before { content: ""; position: absolute; top: 26px; bottom: 26px; left: 18px; width: 1px; background: var(--line); }
+    .schedule-card { position: relative; margin-left: 44px; padding: 20px 22px; background: rgba(30, 41, 59, .9); border: 1px solid rgba(148, 163, 184, .14); border-radius: var(--radius); }
+    .schedule-card::before { content: ""; position: absolute; z-index: 1; left: -34px; top: 26px; width: 10px; height: 10px; border: 3px solid var(--bg); background: var(--sky); border-radius: 50%; box-shadow: 0 0 0 1px var(--sky); }
+    .schedule-card.rest::before { background: var(--emerald); box-shadow: 0 0 0 1px var(--emerald); }
+    .schedule-card.setup::before { background: #a78bfa; box-shadow: 0 0 0 1px #a78bfa; }
+    .card-head { display: flex; justify-content: space-between; gap: 16px; align-items: start; margin-bottom: 15px; }
+    .time-label { color: var(--sky); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .rest .time-label { color: #6ee7b7; }
+    .setup .time-label { color: #c4b5fd; }
+    .card-head h3 { margin: 3px 0 0; font-size: 1.08rem; letter-spacing: -.02em; }
+    .duration { flex: 0 0 auto; padding: 5px 9px; color: var(--muted); background: rgba(15, 23, 42, .6); border-radius: 999px; font-size: .72rem; }
+    .tasks { display: grid; gap: 9px; }
+    .task-row { display: flex; align-items: flex-start; gap: 11px; min-width: 0; padding: 10px 11px; background: rgba(15, 23, 42, .42); border: 1px solid rgba(148, 163, 184, .08); border-radius: 11px; }
+    .task-row input[type="checkbox"] { width: 17px; height: 17px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--emerald); cursor: pointer; }
+    .task-content { min-width: 0; flex: 1; }
+    .task-main { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .task-name { font-size: .89rem; font-weight: 650; }
+    .task-detail { color: var(--muted); font-size: .78rem; }
+    .difficulty { padding: 2px 7px; color: #a7f3d0; background: var(--emerald-soft); border-radius: 99px; font-size: .67rem; font-weight: 750; }
+    .difficulty.medium { color: #bae6fd; background: var(--sky-soft); }
+    .problem-link { color: var(--sky); text-decoration: none; font-size: .76rem; white-space: nowrap; }
+    .problem-link:hover { text-decoration: underline; }
+    .pattern-tag { padding: 3px 8px; border: 1px solid rgba(56, 189, 248, .2); border-radius: 99px; background: var(--sky-soft); color: #bae6fd; cursor: pointer; font-size: .69rem; transition: background .2s, border-color .2s; }
+    .pattern-tag:hover { background: rgba(56, 189, 248, .22); border-color: rgba(56, 189, 248, .5); }
+    .milestone { color: var(--text); font-size: .87rem; }
+    .milestone small { display: block; margin-top: 2px; color: var(--muted); font-size: .75rem; }
+    .cutoff {
+      display: flex; gap: 14px; align-items: flex-start; padding: 16px 19px;
+      background: linear-gradient(110deg, var(--amber-soft), rgba(30, 41, 59, .9) 72%);
+      border: 1px solid rgba(251, 191, 36, .32); border-radius: 15px;
+    }
+    .cutoff-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; color: var(--amber); background: rgba(251, 191, 36, .13); border-radius: 10px; font-weight: 900; }
+    .cutoff h3 { margin: 0; color: #fde68a; font-size: .92rem; }
+    .cutoff p { margin: 3px 0 0; color: #cbd5e1; font-size: .81rem; }
+    .cutoff-check { margin-left: auto; }
+
+    .patterns-section { margin-top: 44px; }
+    .pattern-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .pattern-item { overflow: hidden; background: rgba(30, 41, 59, .86); border: 1px solid rgba(148, 163, 184, .13); border-radius: 14px; }
+    .pattern-item:last-child { grid-column: 1 / -1; }
+    .pattern-toggle { display: flex; width: 100%; align-items: center; gap: 13px; padding: 15px 16px; border: 0; background: transparent; text-align: left; cursor: pointer; }
+    .pattern-toggle:hover { background: rgba(148, 163, 184, .04); }
+    .pattern-number { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; color: var(--sky); background: var(--sky-soft); border-radius: 10px; font-size: .78rem; font-weight: 800; }
+    .pattern-title { flex: 1; font-size: .88rem; font-weight: 700; }
+    .chevron { color: var(--faint); transition: transform .2s; }
+    .pattern-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .pattern-content { padding: 0 17px 16px 61px; color: var(--muted); font-size: .81rem; }
+    .pattern-content p { margin: 0; }
+    .pattern-content strong { color: var(--text); }
+    [hidden] { display: none !important; }
+
+    .strategy { position: relative; overflow: hidden; margin-top: 36px; padding: 22px 24px; background: linear-gradient(115deg, rgba(14, 116, 144, .2), rgba(30, 41, 59, .94) 55%); border: 1px solid rgba(56, 189, 248, .24); border-radius: var(--radius); }
+    .strategy::after { content: "22:00"; position: absolute; right: 18px; top: -18px; color: rgba(56, 189, 248, .055); font-size: 7rem; font-weight: 900; letter-spacing: -.09em; pointer-events: none; }
+    .strategy .eyebrow { color: #7dd3fc; }
+    .strategy h2 { position: relative; z-index: 1; margin: 8px 0 13px; font-size: 1.25rem; }
+    .strategy-list { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .strategy-point { padding: 12px; background: rgba(15, 23, 42, .52); border-radius: 11px; color: #dbeafe; font-size: .82rem; }
+    .strategy-point span { display: block; margin-bottom: 4px; color: var(--sky); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-note { margin: 22px 0 0; color: var(--faint); text-align: center; font-size: .73rem; }
+    .checked .task-name, .checked .milestone { color: var(--muted); text-decoration: line-through; text-decoration-color: #64748b; }
+    .task-row:focus-within, .pattern-toggle:focus-visible, .reset-button:focus-visible, .pattern-tag:focus-visible, .problem-link:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 600px); padding-top: 25px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+      .countdown { max-width: none; }
+      .timer strong { font-size: 2rem; }
+      .progress-card { margin-bottom: 27px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 5px; }
+      .schedule-card { margin-left: 34px; padding: 17px 15px; }
+      .timeline::before { left: 13px; }
+      .schedule-card::before { left: -29px; }
+      .pattern-grid { grid-template-columns: 1fr; }
+      .pattern-item:last-child { grid-column: auto; }
+      .strategy-list { grid-template-columns: 1fr; }
+      .strategy { padding: 20px 17px; }
+      .strategy::after { font-size: 5rem; right: 9px; top: -8px; }
+    }
+    @media (max-width: 420px) {
+      .shell { width: calc(100% - 22px); }
+      .card-head { flex-direction: column; gap: 7px; }
+      .duration { align-self: flex-start; }
+      .task-row { gap: 8px; padding: 9px; }
+      .progress-foot { align-items: flex-start; }
+      .local-time { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Your calm, focused prep plan</div>
+        <h1>One step at a time.<br>Ready by 22:00.</h1>
+        <p class="subtitle">A realistic plan for your HackerEarth company assessment. Build confidence, protect your energy, and trust the patterns you already know.</p>
+      </div>
+      <section class="countdown" aria-label="Countdown to your assessment">
+        <div class="countdown-label">Assessment starts tonight</div>
+        <div class="timer" aria-live="off">
+          <strong id="hours">--</strong><span>h</span>
+          <strong id="minutes">--</strong><span>m</span>
+          <strong id="seconds">--</strong><span>s</span>
+        </div>
+        <div class="phase"><span class="phase-dot"></span><span id="phaseText">Loading today's plan…</span></div>
+      </section>
+    </header>
+
+    <section class="progress-card" aria-label="Plan progress">
+      <div class="progress-top">
+        <span class="progress-label">Today's progress</span>
+        <span class="progress-count" id="progressCount">0 of 16 complete</span>
+      </div>
+      <div class="track" role="progressbar" aria-label="Today's plan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div class="track-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-foot">
+        <span id="progressMessage">Small wins add up. Start with one problem.</span>
+        <button class="reset-button" type="button" id="resetProgress">Reset progress</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="scheduleTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="scheduleTitle">Today's plan</h2>
+          <p>Focused blocks, generous breathing room. Take the breaks seriously.</p>
+        </div>
+        <span class="local-time" id="todayDate"></span>
+      </div>
+
+      <div class="timeline">
+        <article class="schedule-card">
+          <div class="card-head">
+            <div><div class="time-label">Morning · 08:00–11:00</div><h3>Build your core problem-solving rhythm</h3></div>
+            <span class="duration">4 problems · 3 hours</span>
+          </div>
+          <div class="tasks">
+            <div class="task-row" data-task-row>
+              <input id="task-two-strings" type="checkbox" data-task="two-strings" aria-label="Mark Two Strings complete">
+              <span class="task-content"><span class="task-main"><label class="task-name" for="task-two-strings">Two Strings</label><span class="difficulty">Easy</span><button class="pattern-tag" type="button" data-pattern="pattern-frequency">Frequency counting</button><a class="problem-link" href="https://www.hackerrank.com/challenges/two-strings/problem" target="_blank" rel="noopener noreferrer">Open problem ↗</a></span></span>
+            </div>
+            <div class="task-row" data-task-row>
+              <input id="task-anagram" type="checkbox" data-task="anagram" aria-label="Mark Anagram complete">
+              <span class="task-content"><span class="task-main"><label class="task-name" for="task-anagram">Anagram</label><span class="difficulty">Easy</span><button class="pattern-tag" type="button" data-pattern="pattern-frequency">Frequency counting</button><a class="problem-link" href="https://www.hackerrank.com/challenges/anagram/problem" target="_blank" rel="noopener noreferrer">Open problem ↗</a></span></span>
+            </div>
+            <div class="task-row" data-task-row>
+              <input id="task-sherlock-valid" type="checkbox" data-task="sherlock-valid" aria-label="Mark Sherlock and the Valid String complete">
+              <span class="task-content"><span class="task-main"><label class="task-name" for="task-sherlock-valid">Sherlock and the Valid String</label><span class="difficulty medium">Medium</span><button class="pattern-tag" type="button" data-pattern="pattern-frequency">Frequency + edge cases</button><a class="problem-link" href="https://www.hackerrank.com/challenges/sherlock-and-valid-string/problem" target="_blank" rel="noopener noreferrer">Open problem ↗</a></span></span>
+            </div>
+            <div class="task-row" data-task-row>
+              <input id="task-pairs" type="checkbox" data-task="pairs" aria-label="Mark Pairs complete">
+              <span class="task-content"><span class="task-main"><label class="task-name" for="task-pairs">Pairs</label><span class="difficulty medium">Medium</span><button class="pattern-tag" type="button" data-pattern="pattern-sort-scan">Sort + scan</button><button class="pattern-tag" type="button" data-pattern="pattern-two-pointers">Two pointers</button><a class="problem-link" href="https://www.hackerrank.com/challenges/pairs/problem" target="_blank" rel="noopener noreferrer">Open problem ↗</a></span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="schedule-card">
+          <div class="card-head">
+            <div><div class="time-label">Midday · 11:30–14:30</div><h3>High-ROI practice, then a quick template check</h3></div>
+            <span class="duration">2 problems + templates</span>
+          </div>
+          <div class="tasks">
+            <div class="task-row" data-task-row>
+              <input id="task-greedy-florist" type="checkbox" data-task="greedy-florist" aria-label="Mark Greedy Florist complete">
+              <span class="task-content"><span class="task-main"><label class="task-name" for="task-greedy-florist">Greedy Florist</label><span class="difficulty medium">Medium</span><button class="pattern-tag" type="button" data-pattern="pattern-sort-scan">Sort + greedy</button><a class="problem-link" href="https://www.hackerrank.com/challenges/greedy-florist/problem" target="_blank" rel="noopener noreferrer">Open problem ↗</a></span></span>
+            </div>
+            <div class="task-row" data-task-row>
+              <input id="task-sparse-arrays" type="checkbox" data-task="sparse-arrays" aria-label="Mark Sparse Arrays complete">
+              <span class="task-content"><span class="task-main"><label class="task-name" for="task-sparse-arrays">Sparse Arrays</label><span class="difficulty medium">Medium</span><button class="pattern-tag" type="button" data-pattern="pattern-frequency">Frequency counting</button><a class="problem-link" href="https://www.hackerrank.com/challenges/sparse-arrays/problem" target="_blank" rel="noopener noreferrer">Open problem ↗</a></span></span>
+            </div>
+            <label class="task-row" data-task-row>
+              <input type="checkbox" data-task="template-check">
+              <span class="task-content milestone">Template check<small>Fast I/O · custom sorting · BFS/DFS basics</small></span>
+            </label>
+          </div>
+        </article>
+
+        <aside class="cutoff" aria-label="Strict coding cutoff at 15:00">
+          <div class="cutoff-icon" aria-hidden="true">!</div>
+          <div><h3>15:00 · Strict coding cutoff</h3><p>Stop solving new problems. Your brain needs recovery time to perform well tonight.</p></div>
+          <label class="cutoff-check" aria-label="Mark coding cutoff complete"><input type="checkbox" data-task="coding-cutoff"></label>
+        </aside>
+
+        <article class="schedule-card rest">
+          <div class="card-head">
+            <div><div class="time-label">Afternoon · 15:00–21:00</div><h3>Rest, recharge, and review the essentials</h3></div>
+            <span class="duration">No new problems</span>
+          </div>
+          <div class="tasks">
+            <label class="task-row" data-task-row>
+              <input type="checkbox" data-task="rest-meal">
+              <span class="task-content milestone">Take a real break + eat a nourishing meal<small>Step away from the screen. A short walk or quiet rest counts.</small></span>
+            </label>
+            <label class="task-row" data-task-row>
+              <input type="checkbox" data-task="review-overflow">
+              <span class="task-content milestone">Integer overflow<small>Use <code>long</code> when values or intermediate products may exceed 32-bit limits.</small></span>
+            </label>
+            <label class="task-row" data-task-row>
+              <input type="checkbox" data-task="review-complexity">
+              <span class="task-content milestone">Time complexity<small>For N ≤ 10<sup>5</sup>, avoid O(N²); consider sorting, hashing, or linear scans.</small></span>
+            </label>
+            <label class="task-row" data-task-row>
+              <input type="checkbox" data-task="review-edge-cases">
+              <span class="task-content milestone">Edge cases<small>Empty / one item, duplicates, negative values, boundaries, and all-equal inputs.</small></span>
+            </label>
+          </div>
+        </article>
+
+        <article class="schedule-card setup">
+          <div class="card-head">
+            <div><div class="time-label">Pre-test setup · 21:15–22:00</div><h3>Make the environment feel familiar</h3></div>
+            <span class="duration">Log in 15 min early</span>
+          </div>
+          <div class="tasks">
+            <label class="task-row" data-task-row>
+              <input type="checkbox" data-task="setup-ide">
+              <span class="task-content milestone">IDE open and ready<small>Confirm your language, compiler/runtime, and a clean starter file.</small></span>
+            </label>
+            <label class="task-row" data-task-row>
+              <input type="checkbox" data-task="setup-apps">
+              <span class="task-content milestone">Close background apps and notifications</span>
+            </label>
+            <label class="task-row" data-task-row>
+              <input type="checkbox" data-task="setup-internet">
+              <span class="task-content milestone">Check stable internet + power</span>
+            </label>
+            <label class="task-row" data-task-row>
+              <input type="checkbox" data-task="setup-login">
+              <span class="task-content milestone">Log in by 21:45<small>Keep assessment instructions and any allowed materials nearby.</small></span>
+            </label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="patterns-section" aria-labelledby="patternsTitle">
+      <div class="section-heading">
+        <div>
+          <h2 id="patternsTitle">5 patterns to trust</h2>
+          <p>You don't need to memorize 50 problems. Recognize the shape of the one in front of you.</p>
+        </div>
+      </div>
+      <div class="pattern-grid">
+        <article class="pattern-item" id="pattern-frequency">
+          <button class="pattern-toggle" type="button" aria-expanded="false" aria-controls="content-frequency">
+            <span class="pattern-number">01</span><span class="pattern-title">O(N) Frequency Counting</span><span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pattern-content" id="content-frequency" hidden><p>Use a map, set, or fixed-size array to count occurrences or check membership in one pass. <strong>Think:</strong> anagrams, duplicates, and “have these appeared?” questions.</p></div>
+        </article>
+        <article class="pattern-item" id="pattern-sort-scan">
+          <button class="pattern-toggle" type="button" aria-expanded="false" aria-controls="content-sort-scan">
+            <span class="pattern-number">02</span><span class="pattern-title">Sort + Scan · O(N log N)</span><span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pattern-content" id="content-sort-scan" hidden><p>Sort to make relationships or greedy choices visible, then make one careful pass. <strong>Think:</strong> pairs, intervals, ranking, and cost minimization.</p></div>
+        </article>
+        <article class="pattern-item" id="pattern-two-pointers">
+          <button class="pattern-toggle" type="button" aria-expanded="false" aria-controls="content-two-pointers">
+            <span class="pattern-number">03</span><span class="pattern-title">Two Pointers / Sliding Window</span><span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pattern-content" id="content-two-pointers" hidden><p>Move indices through ordered data instead of checking every pair. Grow or shrink a window while maintaining the condition. <strong>Result:</strong> often O(N) after sorting or setup.</p></div>
+        </article>
+        <article class="pattern-item" id="pattern-guardrails">
+          <button class="pattern-toggle" type="button" aria-expanded="false" aria-controls="content-guardrails">
+            <span class="pattern-number">04</span><span class="pattern-title">Overflow &amp; Constraint Guardrails</span><span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pattern-content" id="content-guardrails" hidden><p>Let the constraints shape the solution. Widen numeric types before multiplication or addition, and estimate work before choosing an algorithm. <strong>For N = 10⁵:</strong> avoid quadratic loops.</p></div>
+        </article>
+        <article class="pattern-item" id="pattern-partial">
+          <button class="pattern-toggle" type="button" aria-expanded="false" aria-controls="content-partial">
+            <span class="pattern-number">05</span><span class="pattern-title">Brute-Force First for Partial Points</span><span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pattern-content" id="content-partial" hidden><p>When stuck, write the simplest correct approach, test it on a tiny example, and submit if appropriate. <strong>Then improve:</strong> identify the repeated work and optimize without losing a working baseline.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="strategy" aria-labelledby="strategyTitle">
+      <div class="eyebrow">Pinned · Test-time game plan</div>
+      <h2 id="strategyTitle">Tonight's 22:00 execution strategy</h2>
+      <div class="strategy-list">
+        <div class="strategy-point"><span>First 5 minutes</span>Read all questions. Note constraints, points, and the easiest starting place.</div>
+        <div class="strategy-point"><span>Build momentum</span>Start with the easiest question you can solve confidently; keep an eye on time.</div>
+        <div class="strategy-point"><span>Secure points</span>Get a correct baseline and lock in partial test cases before optimizing.</div>
+      </div>
+    </aside>
+    <p class="footer-note">Your preparation is enough. Breathe, read carefully, and take one question at a time.</p>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "assessment-prep-progress-v1";
+      const checkboxes = Array.from(document.querySelectorAll("input[data-task]"));
+      const progressFill = document.getElementById("progressFill");
+      const progressTrack = document.getElementById("progressTrack");
+      const progressCount = document.getElementById("progressCount");
+      const progressMessage = document.getElementById("progressMessage");
+      const target = new Date();
+      target.setHours(22, 0, 0, 0);
+
+      function loadProgress() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return {};
+        try {
+          const parsed = JSON.parse(saved);
+          return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+        } catch (error) {
+          console.error("Could not read saved assessment progress.", error);
+          return {};
+        }
+      }
+
+      const savedProgress = loadProgress();
+      checkboxes.forEach(function (checkbox) {
+        checkbox.checked = savedProgress[checkbox.dataset.task] === true;
+      });
+
+      function updateProgress() {
+        const done = checkboxes.filter(function (checkbox) { return checkbox.checked; }).length;
+        const total = checkboxes.length;
+        const percent = total ? Math.round((done / total) * 100) : 0;
+        progressFill.style.width = percent + "%";
+        progressTrack.setAttribute("aria-valuenow", String(percent));
+        progressCount.textContent = done + " of " + total + " complete · " + percent + "%";
+        progressMessage.textContent = done === total
+          ? "Everything checked off. Take a breath — you're ready."
+          : done >= 6
+            ? "Great momentum. Keep your pace calm and steady."
+            : "Small wins add up. Start with one problem.";
+        const state = {};
+        checkboxes.forEach(function (checkbox) {
+          state[checkbox.dataset.task] = checkbox.checked;
+          const row = checkbox.closest("[data-task-row]");
+          if (row) row.classList.toggle("checked", checkbox.checked);
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      checkboxes.forEach(function (checkbox) {
+        checkbox.addEventListener("change", updateProgress);
+      });
+      document.getElementById("resetProgress").addEventListener("click", function () {
+        if (!checkboxes.some(function (checkbox) { return checkbox.checked; })) return;
+        if (window.confirm("Clear all saved checklist progress for today?")) {
+          checkboxes.forEach(function (checkbox) { checkbox.checked = false; });
+          updateProgress();
+        }
+      });
+
+      function phaseFor(now) {
+        const hour = now.getHours() + now.getMinutes() / 60;
+        if (hour < 11) return "Morning Warm-Up";
+        if (hour < 14.5) return "Midday Core Prep";
+        if (hour < 21) return "Afternoon Rest & Cutoff";
+        if (hour < 22) return "Pre-Test Setup";
+        return "Test Live";
+      }
+
+      function updateClock() {
+        const now = new Date();
+        let remaining = Math.max(0, target.getTime() - now.getTime());
+        const hours = Math.floor(remaining / 3600000);
+        remaining %= 3600000;
+        const minutes = Math.floor(remaining / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+        document.getElementById("phaseText").textContent = phaseFor(now);
+      }
+
+      document.querySelectorAll(".pattern-toggle").forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          document.getElementById(toggle.getAttribute("aria-controls")).hidden = expanded;
+        });
+      });
+      document.querySelectorAll(".pattern-tag").forEach(function (tag) {
+        tag.addEventListener("click", function () {
+          const card = document.getElementById(tag.dataset.pattern);
+          if (!card) return;
+          const toggle = card.querySelector(".pattern-toggle");
+          if (toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          toggle.focus({ preventScroll: true });
+        });
+      });
+
+      document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(undefined, {
+        weekday: "long", month: "long", day: "numeric"
+      }).format(new Date());
+      updateProgress();
+      updateClock();
+      window.setInterval(updateClock, 1000);
+    }());
+  </script>
+</body>
+</html>
