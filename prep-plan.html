@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
-  <title>5-Day HackerRank &amp; HackerEarth Mastery Dashboard</title>
+  <title>Tumelo's 7-Day Amazon SDE OA Prep Dashboard</title>
   <style>
     :root {
       color-scheme: dark;
@@ -19,7 +19,8 @@
       --emerald-soft: rgba(16, 185, 129, .12);
       --sky: #38bdf8;
       --sky-soft: rgba(56, 189, 248, .12);
-      --amber: #fbbf24;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, .13);
       --radius: 18px;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -33,129 +34,143 @@
       color: var(--text);
       line-height: 1.55;
     }
-    button, textarea { font: inherit; }
+    button, input, textarea { font: inherit; }
     a { color: inherit; }
     [hidden] { display: none !important; }
-    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 38px 0 64px; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 64px; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px; color: var(--sky);
-      font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase;
+      font-size: .73rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
     }
     .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 30px; align-items: end; margin-bottom: 25px; }
-    h1 { margin: 12px 0 10px; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.055em; line-height: 1.08; }
-    .subtitle { max-width: 660px; margin: 0; color: var(--muted); }
-    .countdown, .progress-card, .panel, .pattern-card, .notes-card, .roadmap {
+    h1 { margin: 11px 0 9px; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.055em; line-height: 1.08; }
+    h2 { letter-spacing: -.025em; }
+    h3 { letter-spacing: -.015em; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 360px); gap: 25px; align-items: end; margin-bottom: 20px; }
+    .subtitle { max-width: 690px; margin: 0; color: var(--muted); }
+    .identity { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 11px; color: #fde68a; background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, .23); border-radius: 999px; font-size: .78rem; font-weight: 750; }
+    .countdown, .progress-card, .panel, .pattern-card, .notes-card, .roadmap, .oa-banner {
       background: rgba(30, 41, 59, .88); border: 1px solid rgba(148, 163, 184, .15); border-radius: var(--radius);
     }
-    .countdown { padding: 20px 22px; background: linear-gradient(145deg, rgba(30, 41, 59, .98), rgba(30, 41, 59, .72)); }
-    .countdown-label { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .timer { display: flex; align-items: baseline; gap: 5px; margin: 7px 0 12px; font-variant-numeric: tabular-nums; }
-    .timer strong { font-size: clamp(1.7rem, 3.5vw, 2.35rem); letter-spacing: -.05em; }
-    .timer span { color: var(--faint); font-size: .83rem; margin-right: 5px; }
-    .phase, .rule-banner, .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; }
-    .phase { color: #a7f3d0; background: var(--emerald-soft); }
+    .countdown { padding: 18px 20px; background: linear-gradient(145deg, rgba(30, 41, 59, .98), rgba(30, 41, 59, .72)); }
+    .countdown-label { color: var(--muted); font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .timer { display: flex; align-items: baseline; gap: 5px; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+    .timer strong { font-size: clamp(1.7rem, 3.5vw, 2.25rem); letter-spacing: -.05em; }
+    .timer span { margin-right: 5px; color: var(--faint); font-size: .8rem; }
+    .phase { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; color: #a7f3d0; background: var(--emerald-soft); border-radius: 999px; font-size: .72rem; font-weight: 700; }
     .phase-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
-    .progress-card { padding: 17px 20px; margin-bottom: 25px; }
-    .progress-card + .progress-card { margin-top: -13px; }
-    .progress-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 10px; }
-    .progress-label { font-size: .88rem; font-weight: 700; }
-    .progress-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .slot-picker { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; align-items: end; margin-top: 15px; }
+    .slot-picker label { grid-column: 1 / -1; color: var(--muted); font-size: .73rem; font-weight: 700; }
+    .slot-picker input { min-width: 0; padding: 8px 9px; color: var(--text); background: rgba(15, 23, 42, .65); border: 1px solid var(--line); border-radius: 9px; font-size: .8rem; }
+    .slot-duration { color: var(--faint); font-size: .71rem; white-space: nowrap; }
+    .slot-error { grid-column: 1 / -1; min-height: 1em; color: #fca5a5; font-size: .7rem; }
+    .day-one-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 21px; padding: 8px 12px; color: #fde68a; background: var(--amber-soft); border: 1px solid rgba(245, 158, 11, .24); border-radius: 11px; font-size: .82rem; font-weight: 800; }
+    .oa-banner { overflow: hidden; margin-bottom: 18px; border-color: rgba(245, 158, 11, .2); }
+    .oa-banner-head { padding: 15px 18px 11px; }
+    .oa-banner-head h2 { margin: 0; color: #fde68a; font-size: 1rem; }
+    .oa-banner-head p { margin: 3px 0 0; color: var(--muted); font-size: .77rem; }
+    .oa-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; padding: 0 12px 13px; }
+    .oa-part { min-width: 0; padding: 12px; background: rgba(15, 23, 42, .5); border: 1px solid rgba(148, 163, 184, .1); border-radius: 12px; }
+    .oa-part strong { display: block; color: var(--text); font-size: .82rem; }
+    .oa-part .part-time { display: block; margin: 3px 0 5px; color: var(--amber); font-size: .71rem; font-weight: 800; }
+    .oa-part p { margin: 0; color: var(--muted); font-size: .74rem; }
+    .progress-card { padding: 15px 18px; margin-bottom: 12px; }
+    .progress-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 9px; }
+    .progress-label { font-size: .86rem; font-weight: 750; }
+    .progress-count { color: var(--muted); font-size: .77rem; font-variant-numeric: tabular-nums; }
     .track { height: 8px; overflow: hidden; background: #0b1220; border-radius: 99px; }
     .track-fill { width: 0; height: 100%; background: linear-gradient(90deg, var(--emerald), #34d399); border-radius: inherit; transition: width .3s ease; }
     .track-fill.daily { background: linear-gradient(90deg, var(--sky), #7dd3fc); }
-    .progress-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; color: var(--faint); font-size: .74rem; }
+    .progress-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--faint); font-size: .71rem; }
     .reset-button { padding: 0; border: 0; background: none; color: var(--sky); cursor: pointer; font-size: inherit; }
-    .reset-button:hover { color: #bae6fd; }
-    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 23px; padding: 6px; background: rgba(15, 23, 42, .62); border: 1px solid rgba(148, 163, 184, .12); border-radius: 15px; }
-    .tab {
-      min-width: 0; padding: 10px 9px; border: 1px solid transparent; border-radius: 10px;
-      background: transparent; color: var(--muted); text-align: left; cursor: pointer; transition: .2s ease;
-    }
+    .tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; margin: 20px 0 20px; padding: 6px; background: rgba(15, 23, 42, .62); border: 1px solid rgba(148, 163, 184, .12); border-radius: 15px; }
+    .tab { min-width: 0; padding: 9px 8px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--muted); text-align: left; cursor: pointer; transition: .2s ease; }
     .tab:hover { background: rgba(148, 163, 184, .06); color: var(--text); }
     .tab[aria-selected="true"] { color: var(--text); background: var(--surface); border-color: rgba(56, 189, 248, .24); box-shadow: 0 5px 16px rgba(0, 0, 0, .13); }
-    .tab-day { display: block; color: var(--sky); font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-    .tab-topic { display: block; overflow: hidden; margin-top: 2px; font-size: .78rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-    .tab-progress { display: block; margin-top: 3px; color: var(--faint); font-size: .68rem; }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 0 0 15px; }
-    .section-heading h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
-    .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: .86rem; }
-    .local-time { color: var(--faint); font-size: .78rem; white-space: nowrap; }
-    .rule-banner { display: flex; width: fit-content; margin: 0 0 16px; padding: 9px 13px; color: #bae6fd; background: var(--sky-soft); border: 1px solid rgba(56, 189, 248, .2); border-radius: 11px; }
-    .pattern-card { padding: 17px 19px; margin-bottom: 19px; }
-    .pattern-card h3 { margin: 0 0 5px; font-size: .97rem; }
-    .pattern-card p { margin: 0; color: var(--muted); font-size: .84rem; }
-    .pattern-card strong { color: #bae6fd; }
-    .difficulty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .difficulty-column { min-width: 0; padding: 15px; background: rgba(30, 41, 59, .72); border: 1px solid rgba(148, 163, 184, .12); border-radius: 15px; }
-    .column-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
-    .column-heading h3 { margin: 0; font-size: .94rem; }
-    .difficulty-badge { padding: 3px 8px; border-radius: 99px; color: #a7f3d0; background: var(--emerald-soft); font-size: .67rem; font-weight: 750; }
-    .difficulty-badge.medium { color: #bae6fd; background: var(--sky-soft); }
-    .difficulty-badge.advanced { color: #fde68a; background: rgba(251, 191, 36, .12); }
-    .problem-list { display: grid; gap: 9px; }
-    .problem {
-      display: grid; grid-template-columns: 17px minmax(0, 1fr); align-items: start; gap: 9px;
-      padding: 10px; background: rgba(15, 23, 42, .48); border: 1px solid rgba(148, 163, 184, .08); border-radius: 11px;
-    }
-    .problem input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--emerald); cursor: pointer; }
-    .problem-content { min-width: 0; }
-    .problem-name { display: block; margin-bottom: 4px; font-size: .84rem; font-weight: 650; }
-    .problem-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
-    .meta-badge { padding: 2px 6px; border-radius: 6px; color: var(--muted); background: rgba(148, 163, 184, .1); font-size: .65rem; }
-    .problem-link { color: var(--sky); text-decoration: none; font-size: .72rem; }
+    .tab[data-day-tab="day7"][aria-selected="true"] { border-color: rgba(245, 158, 11, .42); }
+    .tab-day { display: block; color: var(--sky); font-size: .68rem; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; }
+    .tab[data-day-tab="day7"] .tab-day { color: var(--amber); }
+    .tab-topic { display: block; overflow: hidden; margin-top: 2px; font-size: .72rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .tab-progress { display: block; margin-top: 3px; color: var(--faint); font-size: .64rem; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 0 0 14px; }
+    .section-heading h2 { margin: 0; font-size: 1.35rem; }
+    .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: .84rem; }
+    .local-time { color: var(--faint); font-size: .76rem; white-space: nowrap; }
+    .rule-banner { display: flex; width: fit-content; margin: 0 0 14px; padding: 8px 12px; color: #bae6fd; background: var(--sky-soft); border: 1px solid rgba(56, 189, 248, .2); border-radius: 11px; font-size: .78rem; font-weight: 750; }
+    .pattern-card { padding: 15px 18px; margin-bottom: 16px; }
+    .pattern-card h3 { margin: 0 0 5px; font-size: .93rem; }
+    .pattern-card p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .difficulty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .difficulty-column { min-width: 0; padding: 13px; background: rgba(30, 41, 59, .72); border: 1px solid rgba(148, 163, 184, .12); border-radius: 15px; }
+    .column-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .column-heading h3 { margin: 0; font-size: .91rem; }
+    .difficulty-badge { padding: 3px 7px; border-radius: 99px; color: #a7f3d0; background: var(--emerald-soft); font-size: .64rem; font-weight: 750; }
+    .difficulty-badge.intermediate { color: #bae6fd; background: var(--sky-soft); }
+    .difficulty-badge.advanced { color: #fde68a; background: var(--amber-soft); }
+    .problem-list { display: grid; gap: 8px; }
+    .problem { display: grid; grid-template-columns: 17px minmax(0, 1fr); align-items: start; gap: 8px; padding: 9px; background: rgba(15, 23, 42, .48); border: 1px solid rgba(148, 163, 184, .08); border-radius: 10px; }
+    .problem input, .check-row input, .principle input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--emerald); cursor: pointer; }
+    .problem-name { display: block; margin-bottom: 4px; font-size: .79rem; font-weight: 650; }
+    .problem-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+    .meta-badge { padding: 2px 5px; border-radius: 6px; color: var(--muted); background: rgba(148, 163, 184, .1); font-size: .62rem; }
+    .problem-link { color: var(--sky); text-decoration: none; font-size: .7rem; }
     .problem-link:hover { text-decoration: underline; }
     .problem.is-checked .problem-name { color: var(--muted); text-decoration: line-through; text-decoration-color: #64748b; }
-    .today-blocks { display: grid; gap: 14px; }
-    .schedule-card { padding: 18px; background: rgba(30, 41, 59, .82); border: 1px solid rgba(148, 163, 184, .14); border-radius: var(--radius); }
-    .card-head { display: flex; justify-content: space-between; gap: 14px; align-items: start; margin-bottom: 13px; }
-    .time-label { color: var(--sky); font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .schedule-card.rest .time-label { color: #6ee7b7; }
-    .schedule-card.setup .time-label { color: #c4b5fd; }
-    .card-head h3 { margin: 3px 0 0; font-size: 1rem; }
-    .duration { flex: 0 0 auto; padding: 5px 9px; color: var(--muted); background: rgba(15, 23, 42, .6); border-radius: 999px; font-size: .71rem; }
-    .block-problems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-    .today-problem { display: flex; align-items: flex-start; gap: 8px; padding: 10px; background: rgba(15, 23, 42, .46); border-radius: 10px; }
-    .today-problem input, .check-row input { width: 17px; height: 17px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--emerald); cursor: pointer; }
-    .today-problem label { min-width: 0; font-size: .79rem; font-weight: 650; }
-    .today-problem .difficulty-badge { display: inline-block; margin: 3px 0; }
-    .today-problem .problem-link { display: block; }
+    .module-stack { display: grid; gap: 13px; }
+    .panel { padding: 17px 18px; }
+    .panel.amber { border-color: rgba(245, 158, 11, .22); background: linear-gradient(130deg, rgba(245, 158, 11, .06), rgba(30, 41, 59, .9) 50%); }
+    .panel h3 { margin: 0 0 5px; font-size: .99rem; }
+    .panel-intro { margin: 0 0 12px; color: var(--muted); font-size: .8rem; }
+    .panel p { color: var(--muted); font-size: .8rem; }
+    .panel a { color: var(--sky); }
     .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .check-row { display: flex; align-items: flex-start; gap: 9px; padding: 10px; background: rgba(15, 23, 42, .46); border-radius: 10px; color: var(--muted); font-size: .79rem; }
-    .notes-card { padding: 17px 19px; margin-top: 20px; }
-    .notes-card label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 700; }
-    .notes-card textarea { display: block; width: 100%; min-height: 95px; resize: vertical; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: rgba(15, 23, 42, .62); color: var(--text); font: inherit; font-size: .84rem; }
-    .notes-card textarea:focus { border-color: var(--sky); box-shadow: 0 0 0 2px var(--sky-soft); }
-    .notes-status { min-height: 1.2em; margin-top: 6px; color: var(--faint); font-size: .72rem; }
-    .roadmap { overflow: hidden; margin-top: 31px; }
-    .roadmap summary { padding: 17px 19px; cursor: pointer; font-size: .98rem; font-weight: 750; }
-    .roadmap summary::marker { color: var(--sky); }
-    .table-wrap { overflow-x: auto; padding: 0 15px 16px; }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .8rem; }
-    th, td { padding: 10px 11px; border-bottom: 1px solid rgba(148, 163, 184, .13); vertical-align: top; }
-    th { color: var(--sky); font-size: .71rem; letter-spacing: .07em; text-transform: uppercase; }
+    .check-row { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; background: rgba(15, 23, 42, .48); border-radius: 10px; color: var(--muted); font-size: .77rem; }
+    .check-row strong { color: var(--text); }
+    .check-row input, .principle input { flex: 0 0 auto; }
+    .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .principle { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 9px; padding: 11px; background: rgba(15, 23, 42, .48); border: 1px solid rgba(148, 163, 184, .08); border-radius: 11px; }
+    .principle strong { display: block; color: #fde68a; font-size: .78rem; }
+    .principle p { margin: 4px 0 0; font-size: .74rem; }
+    .callout { margin: 12px 0 0; padding: 10px 12px; color: #fde68a; background: var(--amber-soft); border-left: 3px solid var(--amber); border-radius: 8px; font-size: .77rem; }
+    .notes-card { padding: 15px 18px; margin-top: 16px; }
+    .notes-card label { display: block; margin-bottom: 7px; font-size: .87rem; font-weight: 750; }
+    .notes-card textarea { display: block; width: 100%; min-height: 85px; resize: vertical; padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: rgba(15, 23, 42, .62); color: var(--text); font: inherit; font-size: .82rem; }
+    .notes-card textarea:focus, .slot-picker input:focus { border-color: var(--sky); box-shadow: 0 0 0 2px var(--sky-soft); }
+    .roadmap { overflow: hidden; margin-top: 26px; }
+    .roadmap summary { padding: 15px 18px; cursor: pointer; font-size: .95rem; font-weight: 750; }
+    .roadmap summary::marker { color: var(--amber); }
+    .table-wrap { overflow-x: auto; padding: 0 14px 14px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .77rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, .13); vertical-align: top; }
+    th { color: var(--sky); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; }
     td { color: var(--muted); }
     td strong { color: var(--text); }
-    .status-pill { padding: 3px 8px; color: var(--muted); background: rgba(148, 163, 184, .1); font-size: .68rem; white-space: nowrap; }
+    .status-pill { padding: 3px 7px; color: var(--muted); background: rgba(148, 163, 184, .1); border-radius: 99px; font-size: .65rem; white-space: nowrap; }
     .status-pill.complete { color: #a7f3d0; background: var(--emerald-soft); }
-    .save-status { min-height: 1.2em; margin: 12px 0 0; color: var(--faint); text-align: center; font-size: .72rem; }
-    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
-    @media (max-width: 800px) {
-      .hero { grid-template-columns: 1fr; gap: 18px; }
+    .save-status { min-height: 1.1em; margin: 9px 0 0; color: var(--faint); font-size: .69rem; }
+    .footer-note { margin: 18px 0 0; color: var(--faint); text-align: center; font-size: .71rem; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    @media (max-width: 1000px) {
+      .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .difficulty-grid { grid-template-columns: 1fr; }
-      .block-problems { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 740px) {
+      .hero { grid-template-columns: 1fr; gap: 16px; }
+      .oa-parts { grid-template-columns: 1fr; }
       .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tab:last-child { grid-column: 1 / -1; }
+      .principles { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
-      .shell { width: calc(100% - 24px); padding-top: 25px; }
+      .shell { width: calc(100% - 22px); padding-top: 23px; }
       .tabs { grid-template-columns: 1fr; }
       .tab:last-child { grid-column: auto; }
-      .tab { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 6px; }
+      .tab { display: grid; grid-template-columns: 55px minmax(0, 1fr) auto; align-items: center; gap: 6px; }
       .tab-topic, .tab-progress { margin: 0; }
-      .section-heading, .card-head { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .section-heading, .progress-foot { align-items: flex-start; flex-direction: column; gap: 5px; }
       .checklist { grid-template-columns: 1fr; }
-      .progress-foot { align-items: flex-start; flex-direction: column; }
+      .slot-picker { grid-template-columns: 1fr; }
+      .slot-picker label, .slot-error { grid-column: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -166,67 +181,87 @@
   <main class="shell">
     <header class="hero">
       <div>
-        <div class="eyebrow">Your calm, focused prep plan</div>
-        <h1>5-Day HackerRank &amp;<br>HackerEarth Mastery</h1>
-        <p class="subtitle">One focused sprint for tonight's test, followed by four days of deliberate practice. Track the work, take your breaks, and keep moving.</p>
+        <div class="eyebrow">Calm, focused assessment preparation</div>
+        <h1>Amazon SDE<br>Online Assessment Prep</h1>
+        <p class="subtitle">Seven focused days for coding, work simulation, and a confident assessment setup. Track the work, keep your own notes, and protect the time you need.</p>
+        <span class="identity">Prepared for Tumelo · 7-day invitation window</span>
       </div>
-      <section class="countdown" aria-label="Countdown to tonight's test">
-        <div class="countdown-label">Tonight's test · 22:00</div>
+      <section class="countdown" aria-label="Countdown to selected assessment start">
+        <div class="countdown-label" id="countdownLabel">Assessment starts · Thu, Dec 10 at 18:00 SAST</div>
         <div class="timer" aria-live="off">
           <strong id="hours">--</strong><span>h</span>
           <strong id="minutes">--</strong><span>m</span>
           <strong id="seconds">--</strong><span>s</span>
         </div>
         <div class="phase"><span class="phase-dot"></span><span id="phaseText">Loading countdown…</span></div>
+        <div class="slot-picker">
+          <label for="slotStart">Customize your 2.5-hour test slot start (SAST, UTC+2)</label>
+          <input id="slotStart" type="datetime-local" min="2026-12-04T00:00" max="2026-12-10T21:29" step="60" value="2026-12-10T18:00">
+          <span class="slot-duration" id="slotEnd">Ends 20:30 SAST</span>
+          <span class="slot-error" id="slotError" role="alert"></span>
+        </div>
       </section>
     </header>
 
-    <section class="progress-card" aria-label="Global mastery progress">
-      <div class="progress-top"><span class="progress-label">Global mastery progress</span><span class="progress-count" id="globalCount">0 of 45 problems</span></div>
-      <div class="track" id="globalTrack" role="progressbar" aria-label="Global mastery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill" id="globalFill"></div></div>
-      <div class="progress-foot"><span>45 problems · 9 per day · progress is saved on this device</span><button class="reset-button" type="button" id="resetProgress">Reset all progress</button></div>
-    </section>
-    <section class="progress-card" aria-label="Selected day progress">
-      <div class="progress-top"><span class="progress-label" id="dailyLabel">Today's progress</span><span class="progress-count" id="dailyCount">0 of 9 complete</span></div>
-      <div class="track" id="dailyTrack" role="progressbar" aria-label="Selected day progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill daily" id="dailyFill"></div></div>
-      <div class="progress-foot"><span id="dailyMessage">Small wins add up. Start with one problem.</span><span id="saveStatus" role="status" aria-live="polite"></span></div>
+    <div class="day-one-badge"><span aria-hidden="true">✦</span> Today = Day 1 of 7 · Friday, Dec 4, 2026</div>
+
+    <section class="oa-banner" aria-labelledby="oaTitle">
+      <div class="oa-banner-head"><h2 id="oaTitle">3-Part Amazon OA Structure</h2><p>Know the format, allocate your attention, and follow the instructions in your official invitation.</p></div>
+      <div class="oa-parts">
+        <article class="oa-part"><strong>Part 1 — Coding Challenge</strong><span class="part-time">100 mins · 2 problems</span><p>One traditional algorithmic coding problem and one multi-file code repository task with an integrated AI coding assistant.</p></article>
+        <article class="oa-part"><strong>Part 2 — Work Simulation</strong><span class="part-time">About 45 mins</span><p>SDE architecture, debugging, and trade-off scenarios connected to Leadership Principles.</p></article>
+        <article class="oa-part"><strong>Part 3 — Work Style Surveys</strong><span class="part-time">About 6 mins × 2</span><p>Behavioral consistency checks. Respond candidly and consistently with how you work.</p></article>
+      </div>
     </section>
 
-    <nav class="tabs" role="tablist" aria-label="Five-day study plan" id="tabs"></nav>
+    <section class="progress-card" aria-label="Global readiness progress">
+      <div class="progress-top"><span class="progress-label">Global readiness</span><span class="progress-count" id="globalCount">0 of 68 readiness items</span></div>
+      <div class="track" id="globalTrack" role="progressbar" aria-label="Global readiness progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill" id="globalFill"></div></div>
+      <div class="progress-foot"><span>45 coding problems · 13 Day 6 prep items · 10 Day 7 checks</span><button class="reset-button" type="button" id="resetProgress">Reset checkboxes (keep notes)</button></div>
+    </section>
+    <section class="progress-card" aria-label="Selected day progress">
+      <div class="progress-top"><span class="progress-label" id="dailyLabel">Day 1 progress</span><span class="progress-count" id="dailyCount">0 of 9 coding problems</span></div>
+      <div class="track" id="dailyTrack" role="progressbar" aria-label="Selected day progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill daily" id="dailyFill"></div></div>
+      <div class="progress-foot"><span id="dailyMessage">Small wins add up. Start with one problem or check.</span><span id="saveStatus" role="status" aria-live="polite"></span></div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Seven-day Amazon OA roadmap" id="tabs"></nav>
     <section id="dayContent" role="tabpanel" aria-live="polite"></section>
 
     <details class="roadmap">
-      <summary>5-Day Roadmap Overview</summary>
+      <summary>7-Day Roadmap Overview</summary>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Date</th><th>Topic</th><th>Core patterns</th><th>Completion</th></tr></thead>
+          <thead><tr><th>Date</th><th>Topic</th><th>Focus</th><th>Completion</th></tr></thead>
           <tbody id="roadmapRows"></tbody>
         </table>
       </div>
     </details>
-    <p class="save-status">Checkboxes, selected day, and day notes save automatically in this browser.</p>
+    <p class="footer-note">Your checkboxes, assessment slot, selected day, and notes save automatically in this browser. Dates and countdowns use SAST (UTC+2).</p>
   </main>
 
   <script>
     "use strict";
-    const storageKey = "mastery-dashboard-v1";
+    const storageKey = "tumelo-amazon-sde-oa-dashboard-v1";
+    const defaultTarget = "2026-12-10T18:00";
+    const testDurationMinutes = 150;
+    const deadline = "2026-12-10T23:59";
     const days = [
       {
-        id: "today", label: "Today", date: "Wed, Dec 2", topic: "Strings Sprint & 22:00 Test",
-        patterns: "Character frequency maps · string scans · greedy palindrome construction · sliding windows",
-        note: "Count characters before reaching for nested loops. Check frequency parity, handle odd counts deliberately, and reason about substring boundaries.",
+        id: "day1", label: "Day 1", date: "Fri, Dec 4", topic: "Strings & Platform Demo Setup",
+        patterns: "Character frequency maps · two pointers · greedy palindrome construction · sliding windows. Set up your preferred language and editor early; remember that language choice is locked once the repository task starts.",
         groups: [
-          { difficulty: "Easy", time: "12:35 – 13:35", title: "Block 1 — 3 Easy Strings", limit: "20 mins max each", problems: [
+          { difficulty: "Easy", problems: [
             ["Two Strings", "two-strings", "Set intersection · O(n + m)"],
             ["Anagram", "anagram", "Frequency counts · O(n)"],
             ["Palindrome Index", "palindrome-index", "Two pointers · O(n)"]
           ] },
-          { difficulty: "Intermediate", time: "13:45 – 15:45", title: "Block 2 — 3 Intermediate Strings", limit: "40 mins max each", problems: [
+          { difficulty: "Intermediate", problems: [
             ["Sherlock and the Valid String", "sherlock-and-valid-string", "Frequency counts · O(n)"],
             ["Highest Value Palindrome", "highest-value-palindrome", "Greedy + two pointers · O(n)"],
             ["Sherlock and Anagrams", "sherlock-and-anagrams", "Substring signatures · O(n²)"]
           ] },
-          { difficulty: "Advanced", time: "16:15 – 18:30", title: "Block 3 — 3 Advanced Strings", limit: "45 mins max each · 25-min editorial rule", problems: [
+          { difficulty: "Advanced", problems: [
             ["Bear and Steady Gene", "bear-and-steady-gene", "Sliding window · O(n)"],
             ["String Function Calculation", "string-function-calculation", "Suffix array + LCP · O(n log n)"],
             ["Determining DNA Health", "determining-dna-health", "Aho–Corasick · O(total length + matches)"]
@@ -234,9 +269,8 @@
         ]
       },
       {
-        id: "day1", label: "Day 1", date: "Thu, Dec 3", topic: "Data Structures",
-        patterns: "Arrays and rotations · hash maps · stacks and queues · tree invariants · prefix sums and segment trees",
-        note: "Choose the structure to match the operation: stack for nested state, queue for FIFO, and prefix sums or a tree for range updates and queries.",
+        id: "day2", label: "Day 2", date: "Sat, Dec 5", topic: "Data Structures",
+        patterns: "Stacks and queues · tree bounds and invariants · union-find · difference arrays · monotonic stacks",
         groups: [
           { difficulty: "Easy", problems: [
             ["Left Rotation", "array-left-rotation", "Array indexing · O(n)"],
@@ -256,9 +290,8 @@
         ]
       },
       {
-        id: "day2", label: "Day 2", date: "Fri, Dec 4", topic: "Greedy Algorithms",
-        patterns: "Sort by the decision boundary · exchange arguments · marginal cost · local choice with proof",
-        note: "State why a local choice is safe before coding. Sorting often exposes the exchange argument; watch for costs that change after each choice.",
+        id: "day3", label: "Day 3", date: "Sun, Dec 6", topic: "Greedy Algorithms",
+        patterns: "Sort by the decision boundary · exchange arguments · marginal cost · interval scheduling · prove each local choice",
         groups: [
           { difficulty: "Easy", problems: [
             ["Mark and Toys", "mark-and-toys", "Sort + greedy · O(n log n)"],
@@ -278,9 +311,8 @@
         ]
       },
       {
-        id: "day3", label: "Day 3", date: "Sat, Dec 5", topic: "Search Algorithms",
-        patterns: "Binary search on answer · sorted two pointers · coordinate compression · graph traversal",
-        note: "For answer-search problems, define a monotone feasibility check and its bounds. For sorted data, avoid rescanning with two pointers or indexed lookup.",
+        id: "day4", label: "Day 4", date: "Mon, Dec 7", topic: "Search & Grid Traversal",
+        patterns: "Binary search on answer · sorted two pointers · coordinate compression · BFS/DFS flood fill",
         groups: [
           { difficulty: "Easy", problems: [
             ["Intro to Tutorial Challenges", "intro-to-tutorial-challenges", "Binary search · O(log n)"],
@@ -300,9 +332,8 @@
         ]
       },
       {
-        id: "day4", label: "Day 4", date: "Sun, Dec 6", topic: "Bit Manipulation",
+        id: "day5", label: "Day 5", date: "Tue, Dec 8", topic: "Bit Manipulation & Math",
         patterns: "XOR cancellation · bit masks · highest set bit · prefix XOR · unsigned 32-bit arithmetic",
-        note: "Write down the bit width and signedness first. XOR is its own inverse; use prefix XOR for ranges and inspect differing high bits for min/max XOR.",
         groups: [
           { difficulty: "Easy", problems: [
             ["Lonely Integer", "lonely-integer", "XOR reduction · O(n)"],
@@ -320,34 +351,74 @@
             ["AND Product", "and-product", "Common binary prefix · O(log range)"]
           ] }
         ]
-      }
+      },
+      { id: "day6", label: "Day 6", date: "Wed, Dec 9", topic: "Work Simulation & AI Repo Practice", patterns: "Practice the official demo · inspect the repository and tests · make trade-offs explicit · connect decisions to Leadership Principles." },
+      { id: "day7", label: "Day 7", date: "Thu, Dec 10", topic: "Final Dry Run & Assessment", patterns: "Remove setup surprises · verify proctoring requirements · manage the 100-minute coding timer · take the planned breather before the remaining sections." }
     ];
 
-    let state = { activeDay: "today", checked: {}, notes: {} };
+    const codingProblems = days.slice(0, 5).flatMap(day => day.groups.flatMap(group => group.problems.map(problem => ({
+      id: `${day.id}-${problem[1]}`, dayId: day.id, name: problem[0], slug: problem[1], detail: problem[2]
+    }))));
+    const readinessItems = [
+      "demo-completed",
+      "repo-read-code",
+      "repo-read-tests",
+      "repo-ask-ai",
+      "repo-run-tests",
+      "lp-customer-obsession",
+      "lp-ownership",
+      "lp-dive-deep",
+      "lp-bias-for-action",
+      "lp-deliver-results",
+      "lp-high-standards",
+      "lp-backbone",
+      "survey-reminders",
+      "flight-single-monitor",
+      "flight-browser",
+      "flight-internet",
+      "flight-webcam",
+      "flight-photo-id",
+      "flight-private-room",
+      "flight-time-block",
+      "flight-close-materials",
+      "flight-coding-pacing",
+      "flight-post-coding-break"
+    ];
+    const state = { activeDay: "day1", checked: {}, notes: {}, target: defaultTarget };
     const saveStatus = document.getElementById("saveStatus");
     try {
       const saved = localStorage.getItem(storageKey);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === "object") {
-          state.activeDay = days.some(day => day.id === parsed.activeDay) ? parsed.activeDay : "today";
-          state.checked = parsed.checked && typeof parsed.checked === "object" ? parsed.checked : {};
-          state.notes = parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {};
+          if (days.some(day => day.id === parsed.activeDay)) state.activeDay = parsed.activeDay;
+          if (parsed.checked && typeof parsed.checked === "object") state.checked = parsed.checked;
+          if (parsed.notes && typeof parsed.notes === "object") state.notes = parsed.notes;
+          if (typeof parsed.target === "string" && parseSastInput(parsed.target) !== null && isSlotWithinDeadline(parsed.target)) state.target = parsed.target;
         }
       }
     } catch (error) {
-      saveStatus.textContent = "Saved data could not be read; changes can still be saved.";
+      saveStatus.textContent = "Saved data could not be read. New changes will be saved when possible.";
     }
 
-    function allProblems() {
-      return days.flatMap(day => day.groups.flatMap(group => group.problems.map(problem => ({
-        id: `${day.id}-${problem[1]}`, dayId: day.id, name: problem[0], slug: problem[1],
-        difficulty: group.difficulty, detail: problem[2]
-      }))));
+    function parseSastInput(value) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+      if (!match) return null;
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      const hour = Number(match[4]);
+      const minute = Number(match[5]);
+      const calendar = new Date(Date.UTC(year, month - 1, day));
+      if (calendar.getUTCFullYear() !== year || calendar.getUTCMonth() !== month - 1 || calendar.getUTCDate() !== day || hour > 23 || minute > 59) return null;
+      return Date.UTC(year, month - 1, day, hour - 2, minute);
     }
-    const problems = allProblems();
-    function challengeUrl(slug) {
-      return `https://www.hackerrank.com/challenges/${slug}/problem`;
+    function isSlotWithinDeadline(value) {
+      const start = parseSastInput(value);
+      const windowStart = parseSastInput("2026-12-04T00:00");
+      const cutoff = parseSastInput(deadline);
+      return start !== null && windowStart !== null && cutoff !== null
+        && start >= windowStart && start + testDurationMinutes * 60000 <= cutoff;
     }
     function saveState() {
       try {
@@ -357,82 +428,193 @@
         saveStatus.textContent = "Unable to save in this browser. Check storage settings.";
       }
     }
-    function checkedCount(dayId) {
-      return problems.filter(problem => problem.dayId === dayId && state.checked[problem.id]).length;
+    function isChecked(id) {
+      return state.checked[id] === true;
     }
-    function setProgress(trackId, fillId, countId, complete, total) {
-      const percent = total ? Math.round(complete / total * 100) : 0;
-      document.getElementById(countId).textContent = `${complete} of ${total}${total === 45 ? " problems" : " complete"}`;
-      document.getElementById(trackId).setAttribute("aria-valuenow", String(percent));
-      document.getElementById(fillId).style.width = `${percent}%`;
+    function checkedProblemCount(dayId) {
+      return codingProblems.filter(problem => problem.dayId === dayId && isChecked(problem.id)).length;
+    }
+    function dayTaskCount(day) {
+      if (day.id === "day6") return readinessItems.slice(0, 13).filter(isChecked).length;
+      if (day.id === "day7") return readinessItems.slice(13).filter(isChecked).length;
+      return checkedProblemCount(day.id);
+    }
+    function dayTaskTotal(day) {
+      if (day.id === "day6") return 13;
+      if (day.id === "day7") return 10;
+      return 9;
     }
     function updateProgress() {
-      const totalComplete = problems.filter(problem => state.checked[problem.id]).length;
-      const day = days.find(item => item.id === state.activeDay);
-      setProgress("globalTrack", "globalFill", "globalCount", totalComplete, 45);
-      setProgress("dailyTrack", "dailyFill", "dailyCount", checkedCount(day.id), 9);
-      document.getElementById("dailyLabel").textContent = `${day.label}'s progress`;
-      document.getElementById("dailyMessage").textContent = checkedCount(day.id) === 9
-        ? "Excellent work — this day's nine problems are complete."
-        : "Small wins add up. Start with one problem.";
-      days.forEach(item => {
-        const count = checkedCount(item.id);
-        const tabCount = document.querySelector(`[data-tab-count="${item.id}"]`);
-        if (tabCount) tabCount.textContent = `${count}/9 complete`;
-        const badge = document.querySelector(`[data-roadmap-status="${item.id}"]`);
-        if (badge) {
-          badge.textContent = count === 9 ? "Complete" : `${count}/9 complete`;
-          badge.classList.toggle("complete", count === 9);
+      const completedProblems = codingProblems.filter(problem => isChecked(problem.id)).length;
+      const completedReadiness = readinessItems.filter(isChecked).length;
+      const complete = completedProblems + completedReadiness;
+      const total = codingProblems.length + readinessItems.length;
+      const percent = Math.round(complete / total * 100);
+      document.getElementById("globalCount").textContent = `${complete} of ${total} readiness items`;
+      document.getElementById("globalTrack").setAttribute("aria-valuenow", String(percent));
+      document.getElementById("globalFill").style.width = `${percent}%`;
+      const activeDay = days.find(day => day.id === state.activeDay);
+      const dailyComplete = dayTaskCount(activeDay);
+      const dailyTotal = dayTaskTotal(activeDay);
+      const dailyPercent = Math.round(dailyComplete / dailyTotal * 100);
+      document.getElementById("dailyLabel").textContent = `${activeDay.label} progress`;
+      document.getElementById("dailyCount").textContent = activeDay.id === "day6"
+        ? `${dailyComplete} of ${dailyTotal} prep items`
+        : activeDay.id === "day7" ? `${dailyComplete} of ${dailyTotal} checks` : `${dailyComplete} of 9 coding problems`;
+      document.getElementById("dailyTrack").setAttribute("aria-valuenow", String(dailyPercent));
+      document.getElementById("dailyFill").style.width = `${dailyPercent}%`;
+      document.getElementById("dailyMessage").textContent = dailyComplete === dailyTotal
+        ? `${activeDay.label} complete — great work, Tumelo.`
+        : "Small wins add up. Start with one problem or check.";
+      days.forEach(day => {
+        const count = dayTaskCount(day);
+        const tabCount = document.querySelector(`[data-tab-count="${day.id}"]`);
+        if (tabCount) tabCount.textContent = `${count}/${dayTaskTotal(day)}`;
+        const roadmapStatus = document.querySelector(`[data-roadmap-status="${day.id}"]`);
+        if (roadmapStatus) {
+          roadmapStatus.textContent = count === dayTaskTotal(day) ? "Complete" : `${count}/${dayTaskTotal(day)}`;
+          roadmapStatus.classList.toggle("complete", count === dayTaskTotal(day));
         }
       });
     }
     function renderTabs() {
-      const tabs = document.getElementById("tabs");
-      tabs.innerHTML = days.map((day, index) => `
+      document.getElementById("tabs").innerHTML = days.map(day => `
         <button class="tab" id="tab-${day.id}" type="button" role="tab" aria-controls="dayContent"
           aria-selected="${state.activeDay === day.id}" tabindex="${state.activeDay === day.id ? "0" : "-1"}" data-day-tab="${day.id}">
           <span class="tab-day">${day.label}</span><span class="tab-topic">${day.topic}</span>
-          <span class="tab-progress" data-tab-count="${day.id}">${checkedCount(day.id)}/9 complete</span>
+          <span class="tab-progress" data-tab-count="${day.id}">${dayTaskCount(day)}/${dayTaskTotal(day)}</span>
         </button>`).join("");
     }
-    function problemCard(day, group, problem) {
+    function renderProblem(day, group, problem) {
       const id = `${day.id}-${problem[1]}`;
-      return `<article class="problem${state.checked[id] ? " is-checked" : ""}">
-        <input id="check-${id}" type="checkbox" class="problem-check" data-problem-id="${id}" data-day-id="${day.id}" ${state.checked[id] ? "checked" : ""} aria-label="Mark ${problem[0]} complete">
-        <div class="problem-content"><label class="problem-name" for="check-${id}">${problem[0]}</label>
-          <div class="problem-meta"><span class="meta-badge">${problem[2].split(" · ")[0]}</span><span class="meta-badge">${problem[2].split(" · ")[1] || ""}</span></div>
-          <a class="problem-link" href="${challengeUrl(problem[1])}" target="_blank" rel="noopener noreferrer">Open HackerRank problem ↗</a>
+      const detail = problem[2].split(" · ");
+      return `<article class="problem${isChecked(id) ? " is-checked" : ""}">
+        <input id="check-${id}" type="checkbox" class="persist-check problem-check" data-check-id="${id}" ${isChecked(id) ? "checked" : ""} aria-label="Mark ${problem[0]} complete">
+        <div><label class="problem-name" for="check-${id}">${problem[0]}</label>
+          <div class="problem-meta"><span class="meta-badge">${detail[0]}</span><span class="meta-badge">${detail[1] || ""}</span></div>
+          <a class="problem-link" href="https://www.hackerrank.com/challenges/${problem[1]}/problem" target="_blank" rel="noopener noreferrer">Open HackerRank problem ↗</a>
         </div>
       </article>`;
     }
-    function renderDifficultyColumns(day) {
-      return `<div class="difficulty-grid">${day.groups.map(group => `
-        <section class="difficulty-column" aria-label="${group.difficulty} problems">
-          <div class="column-heading"><h3>${group.difficulty}</h3><span class="difficulty-badge ${group.difficulty.toLowerCase()}">${group.problems.length} problems</span></div>
-          <div class="problem-list">${group.problems.map(problem => problemCard(day, group, problem)).join("")}</div>
-        </section>`).join("")}</div>`;
+    function renderCodingDay(day) {
+      return `<div class="rule-banner">Stuck at 25 mins? Read the editorial for 5 mins, implement cleanly, and move on</div>
+        <section class="pattern-card"><h3>Key Pattern Summary</h3><p>${day.patterns}</p></section>
+        <div class="difficulty-grid">${day.groups.map(group => `
+          <section class="difficulty-column" aria-label="${group.difficulty} problems">
+            <div class="column-heading"><h3>${group.difficulty}</h3><span class="difficulty-badge ${group.difficulty.toLowerCase()}">${group.problems.length} problems</span></div>
+            <div class="problem-list">${group.problems.map(problem => renderProblem(day, group, problem)).join("")}</div>
+          </section>`).join("")}</div>`;
     }
-    function renderToday(day) {
-      const schedule = day.groups.map(group => `
-        <article class="schedule-card">
-          <div class="card-head"><div><div class="time-label">${group.time}</div><h3>${group.title}</h3></div><span class="duration">${group.limit}</span></div>
-          <div class="block-problems">${group.problems.map(problem => {
-            const id = `${day.id}-${problem[1]}`;
-            return `<div class="today-problem${state.checked[id] ? " is-checked" : ""}">
-              <input id="check-${id}" type="checkbox" class="problem-check" data-problem-id="${id}" data-day-id="${day.id}" ${state.checked[id] ? "checked" : ""} aria-label="Mark ${problem[0]} complete">
-              <div><label for="check-${id}">${problem[0]}</label><span class="difficulty-badge ${group.difficulty.toLowerCase()}">${group.difficulty}</span><a class="problem-link" href="${challengeUrl(problem[1])}" target="_blank" rel="noopener noreferrer">Open problem ↗</a></div>
-            </div>`;
-          }).join("")}</div>
-        </article>`).join("");
-      return `<div class="today-blocks">${schedule}
-        <article class="schedule-card rest"><div class="card-head"><div><div class="time-label">18:30 – 21:15</div><h3>Mandatory Hard Stop &amp; Recovery</h3></div><span class="duration">Dinner, rest, zero coding</span></div><p class="subtitle">Step away from problems completely. Eat, rest, and give your mind time to recover before the test.</p></article>
-        <article class="schedule-card setup"><div class="card-head"><div><div class="time-label">21:15 – 22:00</div><h3>Light Template Check &amp; Early Login</h3></div><span class="duration">No new problems</span></div>
+    function checklistItem(id, content) {
+      return `<label class="check-row"><input type="checkbox" class="persist-check" data-check-id="${id}" ${isChecked(id) ? "checked" : ""}><span>${content}</span></label>`;
+    }
+    const principles = [
+      ["lp-customer-obsession", "Customer Obsession", "Start from the customer impact; work backward to a reliable, usable solution."],
+      ["lp-ownership", "Ownership", "Own the end-to-end outcome, including follow-through and long-term maintenance."],
+      ["lp-dive-deep", "Dive Deep", "Use logs, data, tests, and reproduction steps to locate the actual root cause."],
+      ["lp-bias-for-action", "Bias for Action", "Take a reversible, informed next step; manage risk rather than waiting for perfect certainty."],
+      ["lp-deliver-results", "Deliver Results", "Prioritize the highest-value outcome, make a plan, and communicate progress and risks."],
+      ["lp-high-standards", "Insist on the Highest Standards", "Prefer robust tests, clear interfaces, and scalable fixes over a quick workaround."],
+      ["lp-backbone", "Have Backbone; Disagree and Commit", "Raise evidence-based concerns respectfully, align on a decision, then commit to execution."]
+    ];
+    function renderDaySix() {
+      return `<div class="module-stack">
+        <div class="rule-banner">Practice the actual assessment environment before test day; use the demo linked from your official invitation.</div>
+        <section class="panel amber"><h3>Mandatory Official Demo Test</h3>
+          <p class="panel-intro">Take the Amazon Coding Assessment Demo Test. Experience both the traditional IDE for Q1 and the multi-file repository with its integrated AI coding assistant for Q2.</p>
+          <p><strong>Important:</strong> Choose your language carefully before starting Q2; language choice is locked once that repository task begins. Follow the candidate invitation for the official demo and assessment-provider instructions.</p>
+          <a href="https://www.amazon.jobs/content/en/how-we-hire/online-assessment" target="_blank" rel="noopener noreferrer">Amazon online assessment information ↗</a>
+          <div class="checklist" style="margin-top:12px">${checklistItem("demo-completed", "I completed the official demo and tried both assessment environments.")}</div>
+        </section>
+        <section class="panel"><h3>AI-Assisted Repository Strategy</h3><p class="panel-intro">Treat the integrated assistant as a tool you direct and verify. Keep ownership of the solution.</p>
           <div class="checklist">
-            <label class="check-row"><input type="checkbox" class="plan-check" data-plan-id="today-long-overflow" ${state.checked["today-long-overflow"] ? "checked" : ""}>Confirm <code>long</code> usage where values or intermediate products may overflow.</label>
-            <label class="check-row"><input type="checkbox" class="plan-check" data-plan-id="today-fast-io" ${state.checked["today-fast-io"] ? "checked" : ""}>Check Fast I/O and a clean starter template.</label>
-            <label class="check-row"><input type="checkbox" class="plan-check" data-plan-id="today-login" ${state.checked["today-login"] ? "checked" : ""}>Log in early and verify the test environment.</label>
+            ${checklistItem("repo-read-code", "Read the existing repository files and map the relevant code before editing.")}
+            ${checklistItem("repo-read-tests", "Read the unit tests and understand expected behavior and edge cases.")}
+            ${checklistItem("repo-ask-ai", "Use concise assistant prompts for targeted boilerplate or edge-case ideas; review every change.")}
+            ${checklistItem("repo-run-tests", "Run the relevant test suite, inspect failures, and verify all tests pass before submitting.")}
           </div>
-        </article></div>`;
+        </section>
+        <section class="panel amber"><h3>Work Simulation &amp; Leadership Principles</h3><p class="panel-intro">For each scenario: clarify customer impact, establish facts, compare trade-offs, explain a durable choice, and own the result.</p>
+          <div class="principles">${principles.map(([id, name, guidance]) => `
+            <label class="principle"><input type="checkbox" class="persist-check" data-check-id="${id}" ${isChecked(id) ? "checked" : ""} aria-label="Mark ${name} reviewed">
+              <span><strong>${name}</strong><p>${guidance}</p></span></label>`).join("")}</div>
+          <p class="callout">Prefer customer impact, root-cause fixes, and scalable design over quick hacks. Make reliability, maintainability, and operational risk part of your trade-off.</p>
+        </section>
+        <section class="panel"><h3>Work Style Survey Reminders</h3><p class="panel-intro">There are two short surveys. Answer decisively, honestly, and consistently; anchor choices in how you actually approach ownership, quality, teamwork, and ambiguity.</p>
+          <div class="checklist">${checklistItem("survey-reminders", "I reviewed the survey guidance and will answer candidly and consistently.")}</div>
+        </section>
+      </div>`;
+    }
+    function renderDaySeven() {
+      return `<div class="module-stack">
+        <div class="rule-banner">Final check: start only when your room, equipment, and uninterrupted 2.5-hour window are ready.</div>
+        <section class="panel amber"><h3>Hardware &amp; Browser</h3><p class="panel-intro">Confirm the requirements in your invitation or assessment provider's instructions.</p>
+          <div class="checklist">
+            ${checklistItem("flight-single-monitor", "Use a single monitor only; unplug external displays.")}
+            ${checklistItem("flight-browser", "Update and use the latest Google Chrome or Microsoft Edge.")}
+            ${checklistItem("flight-internet", "Verify a stable internet connection and power.")}
+            ${checklistItem("flight-webcam", "Uncover the webcam and confirm it is functional.")}
+          </div>
+        </section>
+        <section class="panel"><h3>Identity &amp; Environment</h3><p class="panel-intro">Prepare the room and identity verification before launching the timed assessment.</p>
+          <div class="checklist">
+            ${checklistItem("flight-photo-id", "Have physical photo ID ready for webcam photo verification (for example, Student ID or Passport).")}
+            ${checklistItem("flight-private-room", "Set up in a quiet, private room with minimal interruption.")}
+            ${checklistItem("flight-time-block", "Block 2.5+ uninterrupted hours before the Thu, Dec 10 deadline.")}
+          </div>
+        </section>
+        <section class="panel"><h3>Rules Compliance</h3><p class="panel-intro">External assistance is prohibited. The full-screen IDE is webcam- and screen-proctored.</p>
+          <div class="checklist">${checklistItem("flight-close-materials", "Close personal IDEs, notes, and extra browser tabs; use no external assistance.")}</div>
+        </section>
+        <section class="panel amber"><h3>Pacing &amp; Break Strategy</h3><p class="panel-intro">The Coding Challenge timer cannot be paused. Keep the official section instructions in view and follow any timing changes in your invitation.</p>
+          <div class="checklist">
+            ${checklistItem("flight-coding-pacing", "Plan 100 minutes: about 45 minutes for Q1 traditional coding and 55 minutes for Q2 repository/AI task.")}
+            ${checklistItem("flight-post-coding-break", "After submitting coding, take a brief 5-minute breather, then complete the ~45-minute Work Simulation and both ~6-minute Work Style Surveys.")}
+          </div>
+        </section>
+        <section class="panel"><h3>Assessment Start Checklist</h3><p class="panel-intro">Target slot: <strong id="day7SlotSummary"></strong>. Your selected 2.5-hour slot must finish by the Dec 10 deadline.</p>
+          <p class="callout">Before you begin, double-check the precise rules, timing, and allowed resources in the assessment invitation. That instruction set is authoritative.</p>
+        </section>
+      </div>`;
+    }
+    function renderRoadmap() {
+      document.getElementById("roadmapRows").innerHTML = days.map(day => `
+        <tr><td>${day.date}, 2026</td><td><strong>${day.topic}</strong></td><td>${day.patterns}</td>
+          <td><span class="status-pill${dayTaskCount(day) === dayTaskTotal(day) ? " complete" : ""}" data-roadmap-status="${day.id}">${dayTaskCount(day) === dayTaskTotal(day) ? "Complete" : `${dayTaskCount(day)}/${dayTaskTotal(day)}`}</span></td></tr>`).join("");
+    }
+    function formatSast(date) {
+      return new Intl.DateTimeFormat("en-ZA", {
+        timeZone: "Africa/Johannesburg", weekday: "short", day: "2-digit", month: "short",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).format(date);
+    }
+    function updateCountdown() {
+      const targetMs = parseSastInput(state.target);
+      const remaining = targetMs - Date.now();
+      const targetDate = new Date(targetMs);
+      const displayDate = new Intl.DateTimeFormat("en-ZA", {
+        timeZone: "Africa/Johannesburg", weekday: "short", day: "2-digit", month: "short",
+        year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).format(targetDate);
+      document.getElementById("countdownLabel").textContent = `Assessment starts · ${displayDate} SAST`;
+      const phaseText = document.getElementById("phaseText");
+      if (remaining <= 0) {
+        ["hours", "minutes", "seconds"].forEach(id => { document.getElementById(id).textContent = "00"; });
+        phaseText.textContent = remaining > -testDurationMinutes * 60000 ? "Your selected assessment slot is underway" : "Selected start time has passed";
+        return;
+      }
+      const seconds = Math.floor(remaining / 1000);
+      document.getElementById("hours").textContent = String(Math.floor(seconds / 3600)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor(seconds % 3600 / 60)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds % 60).padStart(2, "0");
+      phaseText.textContent = `2.5-hour test slot · ${formatSast(new Date(targetMs + testDurationMinutes * 60000)).split(", ").pop()} SAST finish`;
+    }
+    function updateSlotSummary() {
+      const start = parseSastInput(state.target);
+      const end = new Date(start + testDurationMinutes * 60000);
+      document.getElementById("slotEnd").textContent = `Ends ${new Intl.DateTimeFormat("en-ZA", { timeZone: "Africa/Johannesburg", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(end)} SAST`;
+      const summary = document.getElementById("day7SlotSummary");
+      if (summary) summary.textContent = `${formatSast(new Date(start))}–${new Intl.DateTimeFormat("en-ZA", { timeZone: "Africa/Johannesburg", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(end)} SAST`;
     }
     function renderDay() {
       const day = days.find(item => item.id === state.activeDay);
@@ -441,43 +623,39 @@
         tab.setAttribute("aria-selected", String(active));
         tab.tabIndex = active ? 0 : -1;
       });
-      const dayContent = document.getElementById("dayContent");
-      const rule = day.id === "today" ? "" : `<div class="rule-banner">Stuck at 25 mins? Read the editorial for 5 mins, implement cleanly, and keep moving</div>`;
-      const intro = `<div class="section-heading"><div><h2>${day.label} — ${day.topic}</h2><p>${day.id === "today" ? "Strings Sprint &amp; 22:00 Test" : "Three easy, three intermediate, and three advanced problems."}</p></div><span class="local-time">${day.date}</span></div>`;
-      const pattern = `<section class="pattern-card"><h3>Key Pattern Summary</h3><p>${day.patterns}</p></section>`;
-      dayContent.innerHTML = `${intro}${rule}${pattern}${day.id === "today" ? renderToday(day) : renderDifficultyColumns(day)}
-        <section class="notes-card"><label for="notes-${day.id}">${day.label} notes</label><textarea id="notes-${day.id}" data-notes-day="${day.id}" placeholder="Capture a pattern, a tricky edge case, or what to revisit…"></textarea><div class="notes-status">Notes save automatically for this day.</div></section>`;
-      const textarea = dayContent.querySelector("textarea");
+      const heading = `<div class="section-heading"><div><h2>${day.label} — ${day.topic}</h2><p>${day.id === "day6" ? "Wednesday, Dec 9 · demo environment, repository task, and scenario preparation." : day.id === "day7" ? "Thursday, Dec 10 · final verification and assessment execution." : "Three easy, three intermediate, and three advanced HackerRank problems."}</p></div><span class="local-time">${day.date}, 2026</span></div>`;
+      const body = day.id === "day6" ? renderDaySix() : day.id === "day7" ? renderDaySeven() : renderCodingDay(day);
+      const note = `<section class="notes-card"><label for="notes-${day.id}">${day.label} notes</label><textarea id="notes-${day.id}" data-notes-day="${day.id}" placeholder="Capture a pattern, decision, edge case, or reminder…"></textarea><p class="save-status">Notes save automatically for this day.</p></section>`;
+      document.getElementById("dayContent").innerHTML = `${heading}${body}${note}`;
+      const textarea = document.querySelector(`[data-notes-day="${day.id}"]`);
       textarea.value = typeof state.notes[day.id] === "string" ? state.notes[day.id] : "";
       updateProgress();
-    }
-    function renderRoadmap() {
-      document.getElementById("roadmapRows").innerHTML = days.map(day => `
-        <tr><td>${day.date}</td><td><strong>${day.topic}</strong></td><td>${day.patterns}</td>
-          <td><span class="status-pill${checkedCount(day.id) === 9 ? " complete" : ""}" data-roadmap-status="${day.id}">${checkedCount(day.id) === 9 ? "Complete" : `${checkedCount(day.id)}/9 complete`}</span></td></tr>`).join("");
-    }
-    function updateCountdown() {
-      const target = new Date(2026, 11, 2, 22, 0, 0);
-      const remaining = target.getTime() - Date.now();
-      const phaseText = document.getElementById("phaseText");
-      if (remaining <= 0) {
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
-        phaseText.textContent = "Test time reached — you've got this";
-        return;
-      }
-      const seconds = Math.floor(remaining / 1000);
-      document.getElementById("hours").textContent = String(Math.floor(seconds / 3600)).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(Math.floor(seconds % 3600 / 60)).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds % 60).padStart(2, "0");
-      phaseText.textContent = "Stay steady. Your next step is enough.";
+      updateSlotSummary();
     }
     function activateDay(dayId) {
       state.activeDay = dayId;
       saveState();
       renderDay();
     }
+
+    const slotInput = document.getElementById("slotStart");
+    slotInput.value = state.target;
+    slotInput.addEventListener("change", () => {
+      const selected = slotInput.value;
+      const error = document.getElementById("slotError");
+      if (!isSlotWithinDeadline(selected)) {
+        error.textContent = "Choose a valid start time whose full 2.5-hour slot ends by Dec 10, 23:59 SAST.";
+        slotInput.setAttribute("aria-invalid", "true");
+        slotInput.value = state.target;
+        return;
+      }
+      error.textContent = "";
+      slotInput.removeAttribute("aria-invalid");
+      state.target = selected;
+      saveState();
+      updateCountdown();
+      updateSlotSummary();
+    });
     document.getElementById("tabs").addEventListener("click", event => {
       const tab = event.target.closest("[data-day-tab]");
       if (tab) activateDay(tab.dataset.dayTab);
@@ -493,16 +671,13 @@
       document.getElementById(`tab-${nextDay.id}`).focus();
     });
     document.getElementById("dayContent").addEventListener("change", event => {
-      const checkbox = event.target;
-      if (checkbox.matches(".problem-check")) {
-        state.checked[checkbox.dataset.problemId] = checkbox.checked;
-        checkbox.closest(".problem, .today-problem").classList.toggle("is-checked", checkbox.checked);
-        saveState();
-        updateProgress();
-      } else if (checkbox.matches(".plan-check")) {
-        state.checked[checkbox.dataset.planId] = checkbox.checked;
-        saveState();
-      }
+      const input = event.target;
+      if (!input.matches(".persist-check")) return;
+      state.checked[input.dataset.checkId] = input.checked;
+      const problem = input.closest(".problem");
+      if (problem) problem.classList.toggle("is-checked", input.checked);
+      saveState();
+      updateProgress();
     });
     document.getElementById("dayContent").addEventListener("input", event => {
       if (!event.target.matches("[data-notes-day]")) return;
@@ -510,12 +685,13 @@
       saveState();
     });
     document.getElementById("resetProgress").addEventListener("click", () => {
-      if (!window.confirm("Reset all 45 problem checkboxes and sprint checks? Saved notes will be kept.")) return;
+      if (!window.confirm("Reset all problem and readiness checkboxes? Your notes, selected day, and test slot will be kept.")) return;
       state.checked = {};
       saveState();
       renderDay();
       renderRoadmap();
     });
+
     renderTabs();
     renderDay();
     renderRoadmap();
